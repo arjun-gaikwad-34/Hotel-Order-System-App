@@ -1,13 +1,20 @@
-import { configureStore } from '@reduxjs/toolkit';
+/**
+ * Redux store — single source of truth for client-side state.
+ *
+ * All slices are registered here. Components use useSelector /
+ * useDispatch from react-redux to read state and dispatch actions.
+ */
 
-// Placeholder for slices
-// Example: import orderSlice from './orderSlice';
+import { configureStore } from '@reduxjs/toolkit';
+import orderReducer from './orderSlice';
+import menuReducer from './menuSlice';
 
 const store = configureStore({
-    reducer: {
-        // Add slices here
-        // Example: orders: orderSlice,
-    },
+  reducer: {
+    orders: orderReducer,
+    menu: menuReducer,
+  },
+  devTools: process.env.NODE_ENV !== 'production',
 });
 
 export default store;
