@@ -1,27 +1,18 @@
-const API_URL = 'http://localhost:8000';
+/**
+ * @deprecated — This legacy API module is no longer in use.
+ *
+ * All API calls now go through: frontend/src/services/api.js
+ * which provides:
+ *   • Centralized Axios client with interceptors
+ *   • Auth token injection
+ *   • Normalized error handling
+ *   • Proper /api/v1 base URL
+ *
+ * This file is retained temporarily for reference during migration.
+ * It will be removed in a future cleanup PR.
+ */
 
-export const getMenu = async () => {
-  const response = await fetch(`${API_URL}/getMenu`);
-  return response.json();
-};
-
-export const createOrder = async (order) => {
-  const response = await fetch(`${API_URL}/createOrder`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(order),
-  });
-  return response.json();
-};
-
-export const getOrders = async (role) => {
-  const response = await fetch(`${API_URL}/getOrders?role=${role}`);
-  return response.json();
-};
-
-export const updateOrderStatus = async (orderId, status, role) => {
-  const response = await fetch(`${API_URL}/updateOrderStatus?order_id=${orderId}&status=${status}&role=${role}`, {
-    method: 'POST',
-  });
-  return response.json();
-};
+throw new Error(
+  'Legacy api.js imported — use "src/services/api" instead. ' +
+    'See frontend/src/services/api.js for the replacement.',
+);
